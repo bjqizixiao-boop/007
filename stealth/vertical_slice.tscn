@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://stealth/vertical_slice.gd" id="1_slice"]
+[ext_resource type="PackedScene" path="res://house/house.tscn" id="2_house"]
+
+[sub_resource type="Environment" id="Environment_interior"]
+background_mode = 1
+background_color = Color(0.025, 0.03, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.16, 0.18, 0.21, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.45
+reflected_light_source = 0
+sdfgi_read_sky_light = false
+
+[node name="StealthVerticalSlice" type="Node3D"]
+script = ExtResource("1_slice")
+
+[node name="House" parent="." instance=ExtResource("2_house")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_interior")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-52, -28, 0)
+light_energy = 1.35
+shadow_enabled = true
